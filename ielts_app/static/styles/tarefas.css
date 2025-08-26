@@ -1,0 +1,220 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f1f3f6;
+}
+
+.navbar {
+  background-color: #4169e1;
+  color: white;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.menu-icon {
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.profile-icon {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #333;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  margin-bottom: 8px;
+}
+
+.prof {
+  color: #777;
+  margin-bottom: 5px;
+}
+
+.card hr {
+  margin: 20px 0;
+}
+
+.card h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  line-height: 1.6;
+}
+
+.anexo {
+  background-color: #7aa3f3;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: #000;
+  font-weight: bold;
+}
+
+.anexo a {
+  text-decoration: none;
+  color: #000;
+  margin-left: 5px;
+}
+
+.envio {
+  background-color: #ffe08c;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.envio.clickable {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px dashed transparent;
+}
+
+.envio.clickable:hover {
+  background-color: #ffd700;
+  border-color: #4169e1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.envio.submitted {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+}
+
+/* Estilos para submissões dos professores */
+.submission-item {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+.submission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.submission-date {
+  color: #666;
+  font-size: 14px;
+}
+
+.submission-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.submission-file a {
+  color: #4169e1;
+  text-decoration: none;
+}
+
+.submission-file a:hover {
+  text-decoration: underline;
+}
+
+.corrected {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.pending {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.edit-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: #4169E1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.edit-button:hover {
+  background-color: #3654d1;
+  transform: scale(1.1);
+}
+
+.edit-link {
+  color: white;
+  text-decoration: none;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.edit-link:hover {
+  color: white;
+  text-decoration: none;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    margin: 20px auto;
+    padding: 15px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .submission-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}

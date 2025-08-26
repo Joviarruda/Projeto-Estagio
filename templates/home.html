@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My Activities</title>
+    <link rel="stylesheet" href="{% static 'styles/home.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="menu-icon">☰</div>
+        <div class="profile-icon">👤</div>
+    </header>
+
+    <main class="main-container">
+        <h1>My Tasks</h1>
+
+        <section class="cards-container">
+
+            <!-- Categoria: Speaking -->
+            <div class="card">
+                <h3>Speaking</h3>
+                {% for tarefa in tarefas_speaking %}
+                <p><a href="{% url 'tarefas' tarefa.id %}">{{ tarefa.titulo }}</a></p>
+                {% empty %}
+                <p>No tasks in this category.</p>
+                {% endfor %}
+            </div>
+
+            <!-- Categoria: Writing Task 1 General -->
+            <div class="card">
+                <h3>Writing Task 1 General</h3>
+                {% for tarefa in tarefas_writing_general %}
+                <p><a href="{% url 'tarefas' tarefa.id %}">{{ tarefa.titulo }}</a></p>
+                {% empty %}
+                <p>No tasks in this category.</p>
+                {% endfor %}
+            </div>
+
+            <!-- Categoria: Writing Task 1 Academic -->
+            <div class="card">
+                <h3>Writing Task 1 Academic</h3>
+                {% for tarefa in tarefas_writing_academic %}
+                <p><a href="{% url 'tarefas' tarefa.id %}">{{ tarefa.titulo }}</a></p>
+                {% empty %}
+                <p>No tasks in this category.</p>
+                {% endfor %}
+            </div>
+
+            <!-- Categoria: Writing Task 2 -->
+            <div class="card">
+                <h3>Writing Task 2 General and Academic</h3>
+                {% for tarefa in tarefas_writing_2 %}
+                <p><a href="{% url 'tarefas' tarefa.id %}">{{ tarefa.titulo }}</a></p>
+                {% empty %}
+                <p>No tasks in this category.</p>
+                {% endfor %}
+            </div>
+
+    </main>
+
+    <footer>
+        {% if is_professor %}
+            <div class="blue-royal-circle">
+                <a href="{% url 'criar_tarefa' %}" class="create-atv">
+                    +
+            </div>
+        {% endif %}
+    </footer>
+
+</body>
+</html>

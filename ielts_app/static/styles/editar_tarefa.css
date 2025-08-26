@@ -1,0 +1,167 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f1f3f6;
+}
+
+.navbar {
+  background-color: #4169e1;
+  color: white;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.back-link {
+  display: block;
+  margin: 20px;
+  text-decoration: none;
+  color: black;
+  font-size: 16px;
+}
+
+.profile-icon {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card h1 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: #333;
+}
+
+label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+  font-size: 16px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+select {
+  cursor: pointer;
+  height: 50px;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #4169e1;
+  box-shadow: 0 0 5px rgba(65, 105, 225, 0.3);
+}
+
+.current-file {
+  margin-top: 8px;
+  padding: 10px;
+  background-color: #7aa3f3;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #000;
+  font-weight: bold;
+}
+
+.current-file a {
+  color: #000;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.current-file a:hover {
+  text-decoration: underline;
+}
+
+.submit-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.btn-cancelar,
+.btn-deletar,
+.btn-salvar {
+  padding: 12px 30px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-deletar,
+.btn-cancelar {
+  background-color: #dc3545;
+}
+
+.btn-deletar:hover,
+.btn-cancelar:hover {
+  background-color: #c82333;
+}
+
+.btn-salvar:hover {
+  background-color: #0056b3;
+}
+
+@media (max-width: 768px) {
+  .container {
+    margin: 20px auto;
+    padding: 15px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  .button-group {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .btn-cancelar,
+  .btn-salvar {
+    width: 100%;
+  }
+}

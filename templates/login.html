@@ -1,0 +1,51 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link rel="stylesheet" href="{% static 'styles/login.css' %}">
+</head>
+
+<body>
+  <div class="left-panel">
+    <h1>Welcome to<br>IELTS Speaking</h1>
+    <a href="{% url 'cadastro' %}" class="sign-up-btn">Sign up</a>
+  </div>
+  
+  <div class="right-panel">
+    <div class="login-box">
+
+      <h2>Sign in</h2>
+      <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="form-group">
+          {{ form.email.label_tag }}
+          {{ form.email }}
+          {% if form.email.errors %}
+          <div class="error">{{ form.email.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="form-group">
+          {{ form.password.label_tag }}
+          {{ form.password }}
+          {% if form.password.errors %}
+          <div class="error">{{ form.password.errors }}</div>
+          {% endif %}
+        </div>
+        
+        <button type="submit" class="sign-in-btn">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

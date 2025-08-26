@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>New Activity</title>
+  <link rel="stylesheet" href="{% static 'styles/criar_tarefa.css' %}">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="menu-icon">☰</div>
+    <div class="profile-icon">👤</div>
+  </header>
+
+  <main class="container">
+    <a href="{% url 'home' %}" class="back-link">← Back to activities</a>
+
+    <div class="form-container">
+      <h1>Create New Activity</h1>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-grid">
+          <div class="left-side">
+            <label for="titulo">Activity Title</label>
+            <input type="text" id="titulo" name="titulo" required>
+
+            <label for="descricao">Description</label>
+            <textarea id="descricao" name="descricao" rows="6" required></textarea>
+          </div>
+
+          <div class="right-side">
+
+            <label for="tipo">Type of Task</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Select type</option>
+              <option value="Speaking">Speaking</option>
+              <option value="Writing Task 1 General">Writing Task 1 General</option>
+              <option value="Writing Task 1 Academic">Writing Task 1 Academic</option>
+              <option value="Writing Task 2 General and Academic">Writing Task 2 General and Academic</option>
+            </select>
+
+            <label for="anexo">Attach File</label>
+            <div class="upload-box">
+              <input type="file" id="anexo" name="anexo" hidden>
+              <label for="anexo" class="upload-label">📁</label>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn publicar">Publish</button>
+          <a href="{% url 'home' %}" class="btn cancelar">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+</body>
+
+</html>

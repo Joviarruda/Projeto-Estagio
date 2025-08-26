@@ -1,0 +1,134 @@
+/* Estilos base para padronização de containers */
+
+/* Container padrão para formulários */
+.standard-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 40px;
+  padding: 0 20px;
+  min-height: calc(100vh - 140px);
+}
+
+.standard-form-box {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  padding: 40px;
+  width: 100%;
+  max-width: 800px;
+  min-width: 600px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Container padrão para conteúdo */
+.standard-content-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.standard-card {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Navbar padrão */
+.standard-navbar {
+  background-color: #4169e1;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  color: white;
+}
+
+/* Botões padrão */
+.standard-btn {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.standard-btn-primary {
+  background-color: #4169e1;
+  color: white;
+}
+
+.standard-btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.standard-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.standard-btn-primary:hover {
+  background-color: #3658c1;
+}
+
+.standard-btn-danger:hover {
+  background-color: #c82333;
+}
+
+/* Inputs padrão */
+.standard-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 2px solid #e1e5e9;
+  font-size: 16px;
+  font-family: "Segoe UI", sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.standard-input:focus {
+  outline: none;
+  border-color: #4169e1;
+  box-shadow: 0 0 8px rgba(65, 105, 225, 0.3);
+}
+
+/* Responsividade padrão */
+@media (max-width: 768px) {
+  .standard-container {
+    margin-top: 20px;
+    padding: 0 15px;
+  }
+  
+  .standard-form-box {
+    padding: 30px 20px;
+    min-width: unset;
+    max-width: 100%;
+  }
+  
+  .standard-content-container {
+    padding: 20px 15px;
+  }
+  
+  .standard-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .standard-form-box {
+    padding: 20px 15px;
+  }
+  
+  .standard-card {
+    padding: 15px;
+  }
+}

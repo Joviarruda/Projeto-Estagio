@@ -1,0 +1,84 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Cadastro</title>
+  <link rel="stylesheet" href="{% static 'styles/cadastro.css' %}">
+</head>
+
+<body>
+
+  <div class="red-circle"></div>
+
+  <div class="red-bars">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+
+  <div class="container">
+    <h2>Sign up</h2>
+    <form method="POST" action="{% url 'cadastro' %}">
+      {% csrf_token %}
+
+      <!-- First Name -->
+      <div class="input-group">
+        <label for="{{ form.first_name.id_for_label }}">First Name</label>
+        {{ form.first_name }}
+        {% if form.first_name.errors %}
+        <div class="error">{{ form.first_name.errors }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Last Name -->
+      <div class="input-group">
+        <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+        {{ form.last_name }}
+        {% if form.last_name.errors %}
+        <div class="error">{{ form.last_name.errors }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Email -->
+      <div class="input-group">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+        <div class="error">{{ form.email.errors }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Senha -->
+      <div class="input-group">
+        <label for="{{ form.password1.id_for_label }}">Senha</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+        <div class="error">{{ form.password1.errors }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Confirmar Senha -->
+      <div class="input-group">
+        <label for="{{ form.password2.id_for_label }}">Confirmar Senha</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+        <div class="error">{{ form.password2.errors }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn">Sign up</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="{% url 'login' %}">Click here</a>
+    </div>
+    </form>
+  </div>
+
+</body>
+
+</html>

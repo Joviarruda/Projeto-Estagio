@@ -1,0 +1,66 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Task</title>
+  <link rel="stylesheet" href="{% static 'styles/editar_tarefa.css' %}">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="menu-icon">☰</div>
+    <div class="profile-icon">👤</div>
+  </header>
+  
+  <main class="container">
+    <a href="{% url 'tarefas' tarefa.id %}" class="back-link">← Back to activities</a>
+    <section class="card">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h1>Edit Task</h1>
+
+        <label for="titulo">Task Title</label>
+        <input type="text" id="titulo" name="titulo" value="{{ tarefa.titulo }}" placeholder="Enter task title" required>
+
+        <label for="descricao">Description</label>
+        <textarea id="descricao" name="descricao" placeholder="Enter task description" required>{{ tarefa.descricao }}</textarea>
+
+        <label for="tipo">Task Type</label>
+        <select id="tipo" name="tipo" required>
+          <option value="Speaking" {% if tarefa.tipo == 'Speaking' %}selected{% endif %}>Speaking</option>
+          <option value="Writing Task 1 General" {% if tarefa.tipo == 'Writing Task 1 General' %}selected{% endif %}>Writing Task 1 General</option>
+          <option value="Writing Task 1 Academic" {% if tarefa.tipo == 'Writing Task 1 Academic' %}selected{% endif %}>Writing Task 1 Academic</option>
+          <option value="Writing Task 2 General and Academic" {% if tarefa.tipo == 'Writing Task 2 General and Academic' %}selected{% endif %}>Writing Task 2 General and Academic</option>
+        </select>
+
+        <label for="anexo">Attachment</label>
+        <input type="file" id="anexo" name="anexo" accept=".pdf,.doc,.docx,.txt">
+        {% if tarefa.anexo %}
+          <div class="current-file">
+            📎 Current file: <a href="{{ tarefa.anexo.url }}" target="_blank">{{ tarefa.anexo.name }}</a>
+          </div>
+        {% endif %}
+
+        <div class="button-group">
+          <button type="button" class="btn-cancelar" onclick="window.history.back()">Cancelar</button>
+          <button type="submit" class="btn-salvar">Salvar</button>
+        </div>
+      </form>
+      
+      <div class="button-group">
+        {% if user.tipo_usuario == 'PROFESSOR' %}
+          <form method="post" action="{% url 'deletar_tarefa' tarefa.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn-deletar" onclick="return confirm('Tem certeza que deseja deletar esta tarefa?');">Deletar Tarefa</button>
+          </form>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>
