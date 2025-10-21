@@ -1,14 +1,14 @@
 """
 WSGI config for ielts_app project.
 
-It exposes the WSGI callable as a module-level variable named ``application``.
+Este arquivo expõe o WSGI callable como uma variável de módulo chamada ``application``.
+Utilizado para servir o projeto Django em servidores WSGI.
 
-For more information on this file, see
-https://docs.djangoproject.com/en/5.2/howto/deployment/wsgi/
+Funções:
+    get_wsgi_application: Retorna a aplicação WSGI configurada.
 """
 
 import os
-
 from django.core.wsgi import get_wsgi_application
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ielts_app.settings')
